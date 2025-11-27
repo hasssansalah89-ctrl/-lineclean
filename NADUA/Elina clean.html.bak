@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eline Clean | Propreté et qualité</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; color: #222; scroll-behavior: smooth; }
+
+/* HEADER FIXE */
+header {
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(255,255,255,0.97);
+  border-bottom: 3px solid #0095f6;
+  display:flex; justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  z-index:1000;
+}
+
+/* LOGO */
+header h1 { font-size:1.4em; color:#0095f6; }
+
+/* MENU DESKTOP */
+nav { display:flex; gap:25px; }
+nav a { color:#222; font-weight:500; text-decoration:none; transition:0.3s; }
+nav a:hover { color:#007ad1; }
+
+/* HAMBURGER */
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger div { width:28px; height:3px; background:#0095f6; transition:0.3s; }
+
+/* MENU MOBILE */
+nav.mobile-active {
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100vh;
+  background:white;
+  padding-top:120px;
+  gap:30px;
+  text-align:center;
+  font-size:1.4em;
+  z-index:2000;
+}
+
+/* HERO */
+.hero {
+  margin-top:80px; /* pour header fixe */
+  height:100vh;
+  background:url('https://i.pinimg.com/1200x/36/ca/71/36ca711264ec41a75b6ee7c6236b71ff.jpg') center/cover no-repeat;
+  display:flex; justify-content:center; align-items:center;
+  position:relative;
+  color:white; text-align:center;
+}
+.hero::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.35); }
+.hero-content { position:relative; z-index:1; max-width:700px; padding:0 20px; }
+.hero h2 { font-size:2.8em; }
+.hero p { margin-top:10px; font-size:1.2em; }
+.cta-button { display:inline-block; padding:12px 30px; margin-top:25px; background:#0095f6; color:white; font-weight:600; border-radius:50px; transition:0.3s; text-decoration:none; }
+.cta-button:hover { background:#007ad1; }
+
+/* SERVICES ICONS */
+.services-icons { text-align:center; padding:70px 20px; background:#f9f9f9; }
+.services-icons h2 { color:#0095f6; margin-bottom:50px; font-size:2em; }
+.icon-grid { display:flex; justify-content:center; flex-wrap:wrap; gap:40px; }
+.icon-item { width:160px; padding:20px; border-radius:15px; background:white; box-shadow:0 5px 10px rgba(0,0,0,0.1); transition:0.3s; cursor:pointer; }
+.icon-item:hover { transform:translateY(-5px); }
+.icon-item img { width:60px; margin-bottom:12px; }
+.icon-item p { font-weight:500; }
+
+/* SERVICE SECTIONS */
+.service-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: auto;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+.service-detail:nth-of-type(even) {
+  flex-direction: row-reverse;
+  background:#f9f9f9;
+}
+.service-detail img { flex:1; max-width:450px; width:100%; border-radius:12px; }
+.service-detail .text { flex:1; min-width:280px; }
+.service-detail h2 { color:#0095f6; margin-bottom:20px; font-size:2em; }
+.service-detail p { line-height:1.6; margin-bottom:20px; }
+.service-btn { display:inline-block; padding:10px 25px; background:#0095f6; color:white; font-weight:600; border-radius:50px; text-decoration:none; transition:0.3s; }
+.service-btn:hover { background:#007ad1; }
+
+/* CONTACT */
+.contact-form { padding:80px 20px; background:white; text-align:center; }
+.contact-form h2 { color:#0095f6; font-size:2em; margin-bottom:10px; }
+.contact-form p { margin-bottom:40px; }
+form { max-width:600px; margin:auto; text-align:left; }
+.form-group { margin-bottom:20px; }
+.form-group label { font-weight:600; color:#0095f6; display:block; margin-bottom:5px; }
+.form-group input, .form-group textarea { width:100%; padding:12px; border:2px solid #ddd; border-radius:10px; font-size:1em; }
+textarea { height:120px; resize:none; }
+
+/* FOOTER */
+footer { background:#111; color:#aaa; text-align:center; padding:25px 20px; }
+
+/* MOBILE OPTIMISATION */
+@media(max-width:900px) {
+  .hamburger { display:flex; }
+  header nav { display:none; }
+
+  .hero h2 { font-size:2.2em; }
+  .hero p { font-size:1.1em; }
+
+  .icon-grid { gap:25px; }
+  .icon-item { width:140px; }
+
+  .service-detail { flex-direction: column; text-align:center; padding:60px 20px; }
+  .service-detail img { max-width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Eline Clean</h1>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#services-icons">Services</a>
+    <a href="#contact">Demande</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <h2>Eline Clean</h2>
+    <p>Spécialiste du nettoyage professionnel : fin de chantier, bureaux, commerces, Airbnb, EHPAD, crèches et remise des clés.</p>
+    <a href="#services-icons" class="cta-button">Découvrir nos services</a>
+  </div>
+</section>
+
+<section class="services-icons" id="services-icons">
+  <h2>Nos Services</h2>
+  <div class="icon-grid">
+    <div class="icon-item" onclick="scrollToSection('chantier')"><img src="chantier.png"><p>Fin de chantier</p></div>
+    <div class="icon-item" onclick="scrollToSection('bureaux')"><img src="nettoyage%20bureaux.png"><p>Bureaux & locaux</p></div>
+    <div class="icon-item" onclick="scrollToSection('airbnb')"><img src="airbnb.png"><p>Airbnb & locations</p></div>
+    <div class="icon-item" onclick="scrollToSection('ehpad')"><img src="ephd.png"><p>EHPAD</p></div>
+    <div class="icon-item" onclick="scrollToSection('creches')"><img src="cr%C3%A9ches.png"><p>Crèches</p></div>
+    <div class="icon-item" onclick="scrollToSection('canape')"><img src="canapé.png"><p>Nettoyage canapé</p></div>
+  </div>
+</section>
+
+<!-- SERVICE DETAILS -->
+<section class="service-detail" id="chantier">
+  <img src="Image de chantier.jpg" alt="Fin de chantier">
+  <div class="text">
+    <h2>Fin de chantier</h2>
+    <p>Éline Clean est spécialisée dans le nettoyage de fin de chantier, un service essentiel pour garantir la propreté et la mise en valeur des espaces après des travaux de construction ou de rénovation. Nous intervenons avec professionnalisme pour éliminer toutes les traces laissées par le chantier : poussières incrustées, projections de peinture, résidus de matériaux, saletés, gravats et traces de passage. Grâce à une équipe expérimentée et rigoureusement formée, nous réalisons un nettoyage en profondeur incluant les sols, vitres, encadrements, installations sanitaires, surfaces techniques ainsi que tous les détails qui assurent une finition impeccable</p>
+    <a href="#contact" class="service-btn">Faire une demande</a>
+  </div>
+</section>
+
+<section class="service-detail" id="bureaux">
+  <img src="image bureaux.jpg" alt="Bureaux & locaux">
+  <div class="text">
+    <h2>Bureaux & locaux</h2>
+    <p>Éline Clean propose un service complet et professionnel de nettoyage de bureaux et de locaux, conçu pour offrir un environnement de travail propre, sain et agréable au quotidien. Nous prenons en charge l’entretien régulier ou ponctuel de vos espaces professionnels : dépoussiérage des surfaces, nettoyage des sols, désinfection des points de contact, entretien des sanitaires, vidage des poubelles, nettoyage des zones communes, salles de réunion et espaces de pause. Grâce à notre équipe sérieuse et discrète, nous intervenons selon vos horaires et vos besoins afin de garantir une propreté constante sans perturber votre activité</p>
+    <a href="#contact" class="service-btn">Faire une demande</a>
+  </div>
+</section>
+
+<section class="service-detail" id="airbnb">
+  <img src="Image airbnb.jpg" alt="Airbnb">
+  <div class="text">
+    <h2>Airbnb & locations</h2>
+    <p>Éline Clean propose un service complet et fiable de nettoyage d’Airbnb et de locations courte durée, garantissant un logement toujours propre, accueillant et prêt à recevoir de nouveaux voyageurs. Nous assurons le ménage intégral entre chaque séjour : sols, surfaces, salles de bain, cuisine, dépoussiérage, changement du linge, gestion des poubelles et remise en ordre générale. Attentive aux détails et aux standards exigés par les plateformes de location, notre équipe veille à offrir une propreté irréprochable afin de renforcer votre réputation et d’améliorer vos avis clients. Grâce à notre réactivité et notre flexibilité sur les horaires de check-in et check-out, Éline Clean vous aide à offrir une expérience confortable, fluide et professionnelle à chaque voyageur</p>
+    <a href="#contact" class="service-btn">Faire une demande</a>
+  </div>
+</section>
+
+<section class="service-detail" id="ehpad">
+  <img src="EPHD.jpg" alt="EHPAD">
+  <div class="text">
+    <h2>EHPAD</h2>
+    <p>Éline Clean assure un service de nettoyage professionnel en EHPAD, spécialement pensé pour garantir un environnement propre, sain et sécurisé aux résidents comme au personnel. Notre équipe formée aux normes d’hygiène en milieu sensible réalise l’entretien complet des chambres, des espaces communs, des sanitaires, des salles d’activités et des zones de soins, avec une attention particulière à la désinfection des surfaces fréquemment touchées. Grâce à des produits adaptés et à des protocoles rigoureux, nous contribuons à prévenir les risques sanitaires et à maintenir un cadre de vie agréable et respectueux de la dignité des personnes âgées. Fiable, discrète et bienveillante, Éline Clean s’engage à offrir une qualité de service irréprochable au sein de vos établissements</p>
+    <a href="#contact" class="service-btn">Faire une demande</a>
+  </div>
+</section>
+
+<section class="service-detail" id="creches">
+  <img src="ecole.jpg" alt="Crèches">
+  <div class="text">
+    <h2>Crèches</h2>
+    <p>Éline Clean propose un service de nettoyage professionnel pour les crèches et structures de la petite enfance, garantissant un environnement sain, hygiénique et totalement sécurisé pour les enfants comme pour le personnel. Notre équipe, formée aux protocoles d’hygiène en milieu sensible, réalise le nettoyage complet des salles de jeux, dortoirs, sanitaires, cuisines, espaces d’accueil et surfaces fréquemment touchées, avec une attention particulière à la désinfection et à la prévention des risques microbiologiques. Nous utilisons des produits adaptés aux espaces fréquentés par de jeunes enfants et veillons à maintenir une propreté irréprochable tout au long de la journée. Grâce à notre sérieux, notre discrétion et notre sens du détail, Éline Clean contribue à offrir un cadre de vie propre, sûr et bienveillant au sein de vos établissements</p>
+    <a href="#contact" class="service-btn">Faire une demande</a>
+  </div>
+</section>
+
+<section class="service-detail" id="canape">
+  <img src="Image canapé.jpg" alt="Nettoyage canapé">
+  <div class="text">
+    <h2>Nettoyage canapé</h2>
+    <p>Éline Clean propose un service professionnel de nettoyage et de détachage de canapé, permettant de redonner vie à vos meubles et d’assurer un environnement propre et sain. Grâce à des techniques adaptées à chaque type de tissu — microfibre, velours, coton, cuir et autres matières — notre équipe élimine les taches, les saletés incrustées, les acariens, les odeurs et l’usure du quotidien. Nous utilisons des produits efficaces, sûrs et respectueux des fibres pour préserver la qualité et la couleur de votre canapé tout en garantissant une hygiène optimale. Avec Éline Clean, votre canapé retrouve fraîcheur, confort et éclat, pour un intérieur plus agréable et accueillant</p>
+    <a href="#contact" class="service-btn">Faire une demande</a>
+  </div>
+</section>
+
+<section class="contact-form" id="contact">
+  <h2>Faire une demande</h2>
+  <p>Envoyez-nous votre demande, nous vous répondrons rapidement.</p>
+  <form action="https://formspree.io/f/TON-ENDPOINT-ICI" method="POST">
+    <div class="form-group"><label>Email :</label><input type="email" name="email" required></div>
+    <div class="form-group"><label>Objet :</label><input type="text" name="objet" required></div>
+    <div class="form-group"><label>Numéro de téléphone :</label><input type="text" name="telephone" required></div>
+    <div class="form-group"><label>Message :</label><textarea name="message" required></textarea></div>
+    <button type="submit" class="cta-button">Envoyer</button>
+  </form>
+</section>
+
+<footer>
+  © 2025 Eline Clean — Tous droits réservés
+</footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.querySelector('header nav');
+  nav.classList.toggle('mobile-active');
+}
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('header nav').classList.remove('mobile-active');
+  });
+});
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
